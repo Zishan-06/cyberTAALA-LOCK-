@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CYBERLOCK | OTP Scam Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.app {
+  width: 360px;
+  background: #111;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0,0,0,0.7);
+}
+
+.header {
+  padding: 15px;
+  background: #b30000;
+  text-align: center;
+  font-weight: bold;
+}
+
+.screen {
+  padding: 20px;
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.alert {
+  background: #1c1c1c;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.primary {
+  background: #ff3c3c;
+  color: white;
+}
+
+.secondary {
+  background: #333;
+  color: white;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 10px;
+  text-align: center;
+  letter-spacing: 5px;
+}
+
+.timer {
+  text-align: center;
+  margin-top: 10px;
+  color: #ff5252;
+}
+
+.money {
+  font-size: 22px;
+  color: #ff4d4d;
+  text-align: center;
+  animation: shake 0.4s infinite;
+}
+
+@keyframes shake {
+  0% {transform: translateX(0);}
+  25% {transform: translateX(-5px);}
+  50% {transform: translateX(5px);}
+  75% {transform: translateX(-5px);}
+  100% {transform: translateX(0);}
+}
+
+.fade {
+  animation: fade 2s forwards;
+}
+
+@keyframes fade {
+  to {opacity: 0;}
+}
+
+.success {
+  color: #00ffcc;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">HDFC Bank – OTP Reset</div>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <div class="alert">
+    ⚠️ Your account will be locked.<br><br>
+    Reset OTP immediately to avoid suspension.
+  </div>
+  <button class="btn primary" onclick="goOTP()">Reset OTP</button>
+  <button class="btn secondary" onclick="ignore()">Ignore</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+  <h3>🔐 OTP Verification</h3>
+  <p style="font-size:14px;opacity:0.8">
+    If an OTP had been sent to you,<br>
+    enter <b>any 4-digit number</b> below.<br>
+    <i>(Virtual Lab)</i>
+  </p>
+
+  <input type="number" maxlength="4" placeholder="____" id="otp">
+
+  <div class="timer" id="timer">OTP expires in 30 seconds</div>
+
+  <button class="btn primary" onclick="submitOTP()">Submit OTP</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+  <h3>Processing…</h3>
+  <p>Verifying OTP…</p>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+  <h2 class="money">₹25,000 Debited ❌</h2>
+  <p style="text-align:center">Unauthorized transaction detected</p>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="screen5">
+  <h2 class="success">😵 It was a bad dream…</h2>
+  <p style="text-align:center">
+    You woke up.<br><br>
+    🛡️ Your real money & phone are safe.
+  </p>
+  <p style="text-align:center;font-style:italic;margin-top:10px">
+    “The OTP was stolen in the digital twin — not from you.”
+  </p>
+  <button class="btn primary" onclick="restart()">Restart Lab</button>
+</div>
+
+</div>
+
+<script>
+let time = 30;
+let countdown;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goOTP(){
+  show("screen2");
+  countdown = setInterval(()=>{
+    time--;
+    document.getElementById("timer").innerText =
+      "OTP expires in " + time + " seconds";
+    if(time<=0){
+      clearInterval(countdown);
+      submitOTP();
+    }
+  },1000);
+}
+
+function submitOTP(){
+  clearInterval(countdown);
+  show("screen3");
+  setTimeout(()=>{
+    show("screen4");
+    setTimeout(()=>{
+      document.getElementById("screen4").classList.add("fade");
+      setTimeout(()=>show("screen5"),2000);
+    },2500);
+  },2000);
+}
+
+function ignore(){
+  alert("Good choice! Ignoring suspicious OTP links keeps you safe.");
+}
+
+function restart(){
+  location.reload();
+}
+</script>
+
+</body>
+</html>
